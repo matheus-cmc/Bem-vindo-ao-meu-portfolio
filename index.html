@@ -68,7 +68,8 @@
     nav.top {
       position: sticky; top: 16px; z-index: 50;
       width: min(1180px, calc(100% - 40px)); margin: 16px auto 0;
-      display: flex; align-items: center; justify-content: space-between;
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
       padding: 10px 14px 10px 18px;
       background: rgba(8, 10, 22, 0.7);
       border: 1px solid var(--line);
@@ -85,7 +86,10 @@
       background: linear-gradient(135deg, var(--blue), var(--violet));
       font-size: 12px; font-weight: 800;
     }
-    .nav-links { display: flex; gap: 22px; font-size: 13.5px; color: var(--muted); font-weight: 600; }
+    .nav-links {
+      display: flex; justify-self: center; gap: 22px;
+      font-size: 13.5px; color: var(--muted); font-weight: 600;
+    }
     .nav-links a:hover { color: #fff; }
     .nav-cta {
       background: linear-gradient(135deg, #4f7dff, #7c5cff);
@@ -291,6 +295,7 @@
       .hero, .bento, .featured, .edu, .contact, .job { grid-template-columns: 1fr; }
       .photo-wrap { justify-self: center; }
       .stats, .skills, .projects { grid-template-columns: 1fr 1fr; }
+      nav.top { grid-template-columns: 1fr auto; }
       .nav-links, .nav-cta { display: none; }
       .menu-btn { display: grid; place-items: center; }
     }
@@ -316,7 +321,6 @@
       <a href="#projetos">Projetos</a>
       <a href="#contato">Contato</a>
     </div>
-    <a class="nav-cta" href="curriculo.pdf" download>Baixar currículo</a>
     <button class="menu-btn" id="menu-btn" aria-label="Abrir menu"><i class="fas fa-bars"></i></button>
   </nav>
   <div class="mobile-menu" id="mobile-menu">
@@ -325,7 +329,6 @@
     <a href="#habilidades">Habilidades</a>
     <a href="#projetos">Projetos</a>
     <a href="#contato">Contato</a>
-    <a href="curriculo.pdf" download>Baixar currículo</a>
   </div>
 
   <main class="wrap">
@@ -605,7 +608,6 @@
           <p style="color:var(--muted);margin:10px 0 22px">Disponível para trabalho remoto e oportunidades presenciais na região.</p>
           <div class="actions">
             <a class="btn btn-primary" href="mailto:matheusfeira@hotmail.com?subject=Oportunidade%20de%20trabalho">Enviar e-mail</a>
-            <a class="btn btn-ghost" href="curriculo.pdf" download>Baixar currículo</a>
           </div>
         </div>
       </article>
